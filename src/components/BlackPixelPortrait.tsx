@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { Sparkles, Grid, Image as ImageIcon, ScanFace } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
@@ -130,6 +131,13 @@ function buildTransparentHalftoneCanvas(img: HTMLImageElement, size = 760): HTML
 
 export const BlackPixelPortrait: React.FC = () => {
   const [mode, setMode] = useState<PortraitMode>('halftone');
+  const outerWrapRef = useRef<HTMLDivElement | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: outerWrapRef,
+    offset: ['start start', 'end start'],
+  });
+  const portraitScrollY = useTransform(scrollYProgress, [0, 1], [0, -28]);
+  const portraitScrollScale = useTransform(scrollYProgress, [0, 1], [1, 0.96]);
 
   const stageRef = useRef<HTMLDivElement | null>(null);
   const halftoneCanvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -721,63 +729,92 @@ export const BlackPixelPortrait: React.FC = () => {
   };
 
   return (
-    <div className="relative flex flex-col items-center w-full">
-      {/* Truly transparent, borderless portrait stage sitting straight on #F7F7F5 (zero box edge) */}
-      <div
-        ref={stageRef}
-        onPointerMove={handlePointerMove}
-        onPointerLeave={handlePointerLeave}
-        onClick={(e) => {
-          const rect = stageRef.current?.getBoundingClientRect();
-          if (!rect) return;
-          triggerPulse(e.clientX - rect.left, e.clientY - rect.top);
-        }}
-        className="relative w-full max-w-[390px] sm:max-w-[460px] lg:max-w-[min(56vh,520px)] aspect-square cursor-crosshair select-none touch-none flex items-end justify-center bg-transparent"
-        aria-label="Background-free interactive halftone portrait of Abhishek Kumar. Move cursor across it to push pixels aside."
+    <div ref={outerWrapRef} className="relative flex flex-col items-center w-full">
+      {/* Creative, gallery-grade portrait stage with hairline orbital halo & scroll depth */}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.94, y: 12 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+        style={{ y: portraitScrollY, scale: portraitScrollScale }}
+        className="relative flex items-center justify-center w-[min(86vw,380px)] sm:w-[440px] lg:w-[min(56vh,510px)] aspect-square will-change-transform"
       >
-        {mode === 'halftone' && (
-          <div className="relative w-full h-full flex items-end justify-center bg-transparent">
-            <canvas
-              ref={halftoneCanvasRef}
-              className="w-full h-full block bg-transparent"
+        {/* Soft monochrome halo behind head silhouette so face pops on #F7F7F5 */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-[10%] rounded-full bg-white/80 blur-2xl"
+        />
+
+        {/* Delicate rotating orbital compass ring (subtle editorial depth, zero box edge) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-[2%] rounded-full border border-dashed border-black/[0.11] orbit-ring"
+          style={{ animationDuration: '68s' }}
+        >
+          <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[#0B0B0C]/60" />
+          <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-black/30" />
+        </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-[9%] rounded-full border border-black/[0.06]"
+        />
+
+        {/* Truly transparent, borderless interactive canvas sitting straight on #F7F7F5 */}
+        <div
+          ref={stageRef}
+          onPointerMove={handlePointerMove}
+          onPointerLeave={handlePointerLeave}
+          onClick={(e) => {
+            const rect = stageRef.current?.getBoundingClientRect();
+            if (!rect) return;
+            triggerPulse(e.clientX - rect.left, e.clientY - rect.top);
+          }}
+          className="relative z-10 w-full h-full cursor-crosshair select-none touch-pan-y flex items-end justify-center bg-transparent"
+          aria-label="Background-free interactive halftone portrait of Abhishek Kumar. Move cursor across it to push pixels aside."
+        >
+          {mode === 'halftone' && (
+            <div className="relative w-full h-full flex items-end justify-center bg-transparent">
+              <canvas
+                ref={halftoneCanvasRef}
+                className="w-full h-full block bg-transparent"
+              />
+              {!halftoneReady && (
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-full border-2 border-black/15 border-t-[#0B0B0C] animate-spin" />
+                </div>
+              )}
+            </div>
+          )}
+
+          {mode === 'pixels' && (
+            <div className="relative w-full h-full flex items-end justify-center bg-transparent">
+              <canvas ref={pixelCanvasRef} className="w-full h-full block bg-transparent" />
+              {!pixelReady && (
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-full border-2 border-black/15 border-t-[#0B0B0C] animate-spin" />
+                </div>
+              )}
+            </div>
+          )}
+
+          {mode === 'original' && (
+            <img
+              src={PROFILE.cutoutPortraitUrl}
+              alt="Abhishek Kumar original portrait"
+              className="w-[96%] h-[98%] object-contain object-bottom drop-shadow-sm select-none pointer-events-none"
             />
-            {!halftoneReady && (
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-8 h-8 rounded-full border-2 border-black/15 border-t-[#0B0B0C] animate-spin" />
-              </div>
-            )}
-          </div>
-        )}
+          )}
+        </div>
+      </motion.div>
 
-        {mode === 'pixels' && (
-          <div className="relative w-full h-full flex items-end justify-center bg-transparent">
-            <canvas ref={pixelCanvasRef} className="w-full h-full block bg-transparent" />
-            {!pixelReady && (
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-8 h-8 rounded-full border-2 border-black/15 border-t-[#0B0B0C] animate-spin" />
-              </div>
-            )}
-          </div>
-        )}
-
-        {mode === 'original' && (
-          <img
-            src={PROFILE.cutoutPortraitUrl}
-            alt="Abhishek Kumar original portrait"
-            className="w-[96%] h-[98%] object-contain object-bottom drop-shadow-xs select-none pointer-events-none"
-          />
-        )}
-      </div>
-
-      {/* Minimal, uncluttered mode controls */}
-      <div className="mt-2.5 flex flex-wrap items-center justify-center gap-1.5 text-xs">
-        <div className="inline-flex items-center p-0.5 rounded-lg bg-black/[0.05]">
+      {/* Minimal, tactile 3D mode controls */}
+      <div className="mt-2.5 flex flex-wrap items-center justify-center gap-2 text-xs">
+        <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-black/[0.05]">
           <button
             type="button"
             onClick={() => setMode('halftone')}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
               mode === 'halftone'
-                ? 'bg-white text-[#0B0B0C] shadow-xs'
+                ? 'btn-3d-light text-[#0B0B0C]'
                 : 'text-zinc-600 hover:text-[#0B0B0C]'
             }`}
           >
@@ -787,9 +824,9 @@ export const BlackPixelPortrait: React.FC = () => {
           <button
             type="button"
             onClick={() => setMode('pixels')}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
               mode === 'pixels'
-                ? 'bg-white text-[#0B0B0C] shadow-xs'
+                ? 'btn-3d-light text-[#0B0B0C]'
                 : 'text-zinc-600 hover:text-[#0B0B0C]'
             }`}
           >
@@ -799,9 +836,9 @@ export const BlackPixelPortrait: React.FC = () => {
           <button
             type="button"
             onClick={() => setMode('original')}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
               mode === 'original'
-                ? 'bg-white text-[#0B0B0C] shadow-xs'
+                ? 'btn-3d-light text-[#0B0B0C]'
                 : 'text-zinc-600 hover:text-[#0B0B0C]'
             }`}
           >
@@ -814,7 +851,7 @@ export const BlackPixelPortrait: React.FC = () => {
           <button
             type="button"
             onClick={() => triggerPulse()}
-            className="shimmer-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#0B0B0C] text-white text-[11px] font-medium hover:bg-zinc-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="btn-3d-dark inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-[11px] font-semibold cursor-pointer whitespace-nowrap shrink-0"
           >
             <Sparkles className="w-3 h-3" />
             Ripple

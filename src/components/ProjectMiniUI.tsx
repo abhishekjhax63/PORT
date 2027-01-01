@@ -10,9 +10,7 @@ import {
   HeartPulse,
   MapPin,
   Radar,
-  Scan,
   Search,
-  ShieldAlert,
   Sprout,
   Utensils,
   Zap,
@@ -242,73 +240,6 @@ export const ProjectMiniUI: React.FC<{ project: ProjectItem }> = ({ project }) =
               <span className="text-[10px] font-mono text-zinc-400">0{i + 1}</span>
             </button>
           ))}
-        </div>
-      </div>
-    );
-  }
-
-  if (project.id === 'sentinelx') {
-    const states = ['Armed', 'Tamper Check', 'Alert Ready'];
-    return (
-      <div className="w-full h-full bg-[#090D16] text-white flex flex-col justify-between p-5">
-        <div className="flex items-center justify-between border-b border-white/10 pb-3">
-          <div className="flex items-center gap-2">
-            <ShieldAlert className="w-4 h-4 text-sky-400" />
-            <span className="font-display font-bold text-sm">SentinelX</span>
-          </div>
-          <span className="text-[10px] font-mono text-zinc-400">Anti-Theft Concept</span>
-        </div>
-        <div className="my-2">
-          <div className="font-display font-bold text-xl">Device &amp; Personal Guard</div>
-          <p className="text-xs text-zinc-300 mt-1">
-            Unauthorized motion sensing with rapid owner alert and recovery concept.
-          </p>
-        </div>
-        <div className="flex gap-2">
-          {states.map((st, i) => (
-            <button
-              key={st}
-              type="button"
-              onClick={() => setInteractiveVal(i)}
-              className={`flex-1 py-2.5 rounded-lg text-[11px] font-semibold cursor-pointer transition-colors ${
-                interactiveVal === i ? 'bg-sky-500 text-white' : 'bg-white/8 text-zinc-300'
-              }`}
-            >
-              {st}
-            </button>
-          ))}
-        </div>
-      </div>
-    );
-  }
-
-  if (project.id === 'visioncount-ai') {
-    return (
-      <div className="w-full h-full bg-[#07181E] text-white flex flex-col justify-between p-5">
-        <div className="flex items-center justify-between border-b border-white/10 pb-3">
-          <div className="flex items-center gap-2">
-            <Scan className="w-4 h-4 text-cyan-400" />
-            <span className="font-display font-bold text-sm">VisionCount AI</span>
-          </div>
-          <span className="text-[10px] font-mono text-cyan-300">Webcam Counter</span>
-        </div>
-        <div className="bg-black/40 border border-cyan-500/25 rounded-xl p-4 flex items-center justify-between">
-          <div>
-            <div className="text-[10px] font-mono text-zinc-400">Simulated Frame Tally</div>
-            <div className="font-display text-3xl font-extrabold tabular-nums text-cyan-300">
-              {14 + interactiveVal}
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={() => setInteractiveVal((v) => v + 1)}
-            className="px-3 py-2 rounded-lg bg-cyan-400 text-[#07181E] text-xs font-bold cursor-pointer hover:bg-cyan-300 transition-colors"
-          >
-            + Count
-          </button>
-        </div>
-        <div className="text-[11px] text-zinc-400">
-          Browser-first webcam counting concept for classrooms, inventory &amp; campus events.
         </div>
       </div>
     );

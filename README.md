@@ -6,7 +6,7 @@ Personal portfolio for **Abhishek Kumar** (B.Tech CSE Core, Amity University Pat
 
 - Interactive background-free halftone hero portrait with cursor pixel-push and ripple physics (`Halftone`, `Interactive Pixels`, and `Original` modes)
 - Rolling display typography and responsive single-frame desktop hero
-- Auto-switching showcase for 11 live project URLs + 2 concepts with clean cropped previews, Mini-UI fallbacks, and live iframe support
+- Auto-switching showcase for 11 live shipped project cards with clean cropped screenshots, Mini-UI fallbacks, and live iframe support
 - Academic & leadership journey diagram, 16+ orbiting tech toolkit, animated impact map, interactive CV modal, and instant-copy contact footer
 
 ## Local Development

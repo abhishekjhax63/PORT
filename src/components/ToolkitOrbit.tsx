@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { TOOLKIT_SKILLS, type SkillTool } from '../data/portfolioData';
 import { TechLogoIcon } from './BrandLogo';
 import { TiltCard3D } from './TiltCard3D';
+import { MaskedLineReveal } from './ScrollReveal';
 
 export const ToolkitOrbit: React.FC = () => {
   const [selectedSkill, setSelectedSkill] = useState<SkillTool>(TOOLKIT_SKILLS[7]); // React default
@@ -13,25 +14,31 @@ export const ToolkitOrbit: React.FC = () => {
   return (
     <section
       id="toolkit"
-      className="relative py-20 md:py-28 border-t border-black/8 bg-white overflow-hidden"
+      className="relative py-12 md:py-16 border-t border-black/8 bg-white overflow-hidden"
     >
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
         {/* Heading */}
-        <div className="text-center max-w-2xl mx-auto mb-12 md:mb-16">
+        <div className="text-center max-w-2xl mx-auto mb-6 md:mb-8">
           <p className="text-xs font-medium tracking-wide text-zinc-500 mb-2">
             My Toolkit
           </p>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-[#0B0B0C] leading-[1.08] text-balance">
-            My toolkit, from code to deploy.
-          </h2>
+          <MaskedLineReveal>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-[#0B0B0C] leading-[1.08] text-balance">
+              My toolkit, from code to deploy.
+            </h2>
+          </MaskedLineReveal>
           <p className="mt-3 text-sm text-zinc-500">
             Hover or click any orbiting logo to inspect how I use it across live shipped projects.
           </p>
         </div>
 
         {/* Interactive Orbital Stage (Desktop + Responsive Scaled Mobile) */}
-        <div
-          className={`relative mx-auto w-[320px] h-[320px] sm:w-[460px] sm:h-[460px] md:w-[540px] md:h-[540px] flex items-center justify-center ${
+        <motion.div
+          initial={{ opacity: 0, scale: 0.92 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          className={`relative mx-auto w-[280px] h-[280px] sm:w-[390px] sm:h-[390px] md:w-[440px] md:h-[440px] flex items-center justify-center ${
             isPaused ? 'orbit-paused' : ''
           }`}
           onMouseEnter={() => setIsPaused(true)}
@@ -95,10 +102,10 @@ export const ToolkitOrbit: React.FC = () => {
               );
             })}
           </div>
-        </div>
+        </motion.div>
 
-        {/* Active Tool Inspector Card (matches reference video mobile/desktop bottom readout) */}
-        <div className="max-w-xl mx-auto mt-10">
+        {/* Active Tool Inspector Card */}
+        <div className="max-w-xl mx-auto mt-5">
           <AnimatePresence mode="wait">
             <motion.div
               key={selectedSkill.id}
@@ -137,17 +144,17 @@ export const ToolkitOrbit: React.FC = () => {
           </AnimatePresence>
         </div>
 
-        {/* Compact Full Stack Legend (quick jump) */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-2 max-w-3xl mx-auto">
+        {/* Compact Tactile 3D Full Stack Legend (quick jump) */}
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-2 max-w-3xl mx-auto">
           {TOOLKIT_SKILLS.map((s) => (
             <button
               key={s.id}
               type="button"
               onClick={() => setSelectedSkill(s)}
-              className={`px-2.5 py-1 text-xs rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+              className={`px-3 py-1.5 text-xs rounded-lg transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                 selectedSkill.id === s.id
-                  ? 'bg-[#0B0B0C] text-white font-medium'
-                  : 'text-zinc-500 hover:text-[#0B0B0C] hover:bg-zinc-100'
+                  ? 'btn-3d-dark font-semibold'
+                  : 'btn-3d-light font-medium text-zinc-700'
               }`}
             >
               {s.name}

@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { JOURNEY_MILESTONES, PROFILE } from '../data/portfolioData';
 import { JourneyBrandMark } from './BrandLogo';
 import { TiltCard3D } from './TiltCard3D';
+import { MaskedLineReveal, ParallaxDepthFrame } from './ScrollReveal';
 
 export const JourneySection: React.FC = () => {
   const [activeId, setActiveId] = useState<string>(JOURNEY_MILESTONES[0].id);
@@ -12,21 +13,23 @@ export const JourneySection: React.FC = () => {
   return (
     <section
       id="journey"
-      className="relative py-20 md:py-28 border-t border-black/8 bg-[#FAFAFA]"
+      className="relative py-8 md:py-10 border-t border-black/8 bg-[#FAFAFA] overflow-x-clip"
     >
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
-        {/* Centered Editorial Heading matching reference video */}
-        <div className="text-center max-w-2xl mx-auto mb-14">
-          <p className="text-xs font-medium tracking-wide text-zinc-500 mb-2">
+        {/* Centered Editorial Heading tightly coupled above the diagram */}
+        <div className="text-center max-w-2xl mx-auto mb-4 md:mb-5">
+          <p className="text-xs font-medium tracking-wide text-zinc-500 mb-1">
             My Journey
           </p>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-[#0B0B0C] leading-[1.08] text-balance">
-            Where I&apos;ve built, and what I shipped.
-          </h2>
+          <MaskedLineReveal>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-[#0B0B0C] leading-[1.06] text-balance">
+              Where I&apos;ve built, and what I shipped.
+            </h2>
+          </MaskedLineReveal>
         </div>
 
         {/* 3-Column Connected Editorial Diagram */}
-        <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-center">
+        <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-4 items-center">
           {/* Connecting SVG Bezier Curves (Desktop) */}
           <svg
             className="hidden lg:block pointer-events-none absolute inset-0 w-full h-full z-0"
@@ -67,7 +70,7 @@ export const JourneySection: React.FC = () => {
                   type="button"
                   onClick={() => setActiveId(milestone.id)}
                   onMouseEnter={() => setActiveId(milestone.id)}
-                  className={`w-full text-left py-4 px-3 transition-colors cursor-pointer flex items-center justify-between gap-3 ${
+                  className={`w-full text-left py-2.5 px-3 transition-colors cursor-pointer flex items-center justify-between gap-3 ${
                     isActive ? 'bg-white' : 'hover:bg-white/60'
                   }`}
                 >
@@ -95,24 +98,26 @@ export const JourneySection: React.FC = () => {
             })}
           </div>
 
-          {/* Center Column: Abhishek Editorial Portrait */}
-          <div className="relative z-10 lg:col-span-4 flex flex-col items-center justify-center py-4">
-            <div className="relative p-2.5 rounded-full border border-black/10 bg-white shadow-sm">
-              <div className="w-36 h-36 sm:w-44 sm:h-44 rounded-full overflow-hidden bg-zinc-100">
-                <img
-                  src={PROFILE.portraitUrl}
-                  alt="Abhishek Kumar at Amity University Patna"
-                  className="w-full h-full object-cover object-top"
-                />
+          {/* Center Column: Abhishek Editorial Portrait with Subtle Scroll Parallax */}
+          <div className="relative z-10 lg:col-span-4 flex flex-col items-center justify-center py-1">
+            <ParallaxDepthFrame offsetY={8} scaleRange={[0.97, 1]}>
+              <div className="relative p-2 rounded-full border border-black/10 bg-white shadow-sm">
+                <div className="w-36 h-36 sm:w-40 sm:h-40 rounded-full overflow-hidden bg-zinc-100">
+                  <img
+                    src={PROFILE.portraitUrl}
+                    alt="Abhishek Kumar at Amity University Patna"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
               </div>
-            </div>
-            <p className="mt-3 text-xs font-medium text-zinc-500 text-center">
+            </ParallaxDepthFrame>
+            <p className="mt-2 text-xs font-medium text-zinc-500 text-center">
               {activeMilestone.period}
             </p>
           </div>
 
           {/* Right Column: Prominent Real Amity University Logo & Dynamic Brand Mark */}
-          <div className="relative z-10 lg:col-span-4 flex flex-col items-center justify-center min-h-[220px]">
+          <div className="relative z-10 lg:col-span-4 flex flex-col items-center justify-center">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeMilestone.id}
@@ -137,10 +142,10 @@ export const JourneySection: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.24 }}
-            className="mt-10"
+            className="mt-4"
           >
             <TiltCard3D maxTilt={2.5} glare={true} className="rounded-2xl">
-            <div className="rounded-2xl border border-black/10 bg-white p-6 sm:p-8 shadow-xs">
+            <div className="rounded-2xl border border-black/10 bg-white p-5 sm:p-6 shadow-xs">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
               <div className="lg:col-span-5">
                 <p className="text-xs font-mono text-zinc-500 mb-1.5">

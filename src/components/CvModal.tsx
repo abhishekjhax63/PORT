@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Download, ExternalLink, X } from 'lucide-react';
 import { JOURNEY_MILESTONES, PROFILE, PROJECTS } from '../data/portfolioData';
 import { AmityLogo } from './BrandLogo';
+import { KineticName } from './KineticName';
 
 interface CvModalProps {
   open: boolean;
@@ -45,7 +46,7 @@ export const CvModal: React.FC<CvModalProps> = ({ open, onClose }) => {
                 <AmityLogo variant="inline" className="w-8 h-8" />
                 <div>
                   <h3 className="font-display text-lg font-bold text-[#0B0B0C]">
-                    Abhishek Kumar — CV &amp; Resume
+                    <KineticName text="Abhishek Kumar" variant="inline" /> — CV &amp; Resume
                   </h3>
                   <p className="text-xs text-zinc-500">
                     B.Tech CSE (Core) · Amity University Patna · 2026–2030
@@ -56,7 +57,7 @@ export const CvModal: React.FC<CvModalProps> = ({ open, onClose }) => {
                 <a
                   href={tab === 'formal' ? PROFILE.cvFormalPdf : PROFILE.cvVisualPdf}
                   download
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#0B0B0C] text-white text-xs font-medium hover:bg-zinc-800 whitespace-nowrap"
+                  className="btn-3d-dark inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap"
                 >
                   <Download className="w-3.5 h-3.5" />
                   Download PDF
@@ -65,7 +66,7 @@ export const CvModal: React.FC<CvModalProps> = ({ open, onClose }) => {
                   type="button"
                   onClick={onClose}
                   aria-label="Close CV modal"
-                  className="p-2 rounded-md text-zinc-600 hover:bg-zinc-100 hover:text-[#0B0B0C] cursor-pointer"
+                  className="btn-3d-light p-2 rounded-lg text-zinc-700 cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -73,7 +74,7 @@ export const CvModal: React.FC<CvModalProps> = ({ open, onClose }) => {
             </div>
 
             {/* Tabs */}
-            <div className="flex items-center gap-1 px-5 py-2.5 bg-zinc-50 border-b border-black/8">
+            <div className="flex items-center gap-1.5 px-5 py-2.5 bg-zinc-50 border-b border-black/8">
               {[
                 { id: 'summary', label: 'Overview' },
                 { id: 'visual', label: 'Visual CV PDF' },
@@ -83,10 +84,10 @@ export const CvModal: React.FC<CvModalProps> = ({ open, onClose }) => {
                   key={item.id}
                   type="button"
                   onClick={() => setTab(item.id as 'summary' | 'visual' | 'formal')}
-                  className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
                     tab === item.id
-                      ? 'bg-[#0B0B0C] text-white'
-                      : 'text-zinc-600 hover:bg-white hover:text-[#0B0B0C]'
+                      ? 'btn-3d-dark'
+                      : 'btn-3d-light text-zinc-700'
                   }`}
                 >
                   {item.label}
