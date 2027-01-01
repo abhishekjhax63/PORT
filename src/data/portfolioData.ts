@@ -1,3 +1,5 @@
+import halftonePortraitImg from '../assets/images/abhishek_halftone_portrait_1798792176333.jpg';
+
 export interface ProjectItem {
   id: string;
   index: string;
@@ -68,7 +70,7 @@ export const PROFILE = {
   bio: 'First-year computer science builder shipping full-stack web products, AI prototypes, and campus tech communities from Patna, Bihar.',
   portraitUrl: '/assets/aistudio/WhatsApp_Image_2027-01-01_at_12.18.40_431dd11e.jpeg',
   cutoutPortraitUrl: '/assets/aistudio/WhatsApp_Image_2027-01-01_at_12.18.40-Photoroom_c2c28d1c.png',
-  halftonePortraitUrl: '/src/assets/images/abhishek_halftone_portrait_1798792176333.jpg',
+  halftonePortraitUrl: halftonePortraitImg,
   cvFormalPdf: '/assets/aistudio/Abhishek_Kumar__1__1b8eba2f.pdf',
   cvVisualPdf: '/assets/aistudio/Abhishek_Kumar_CV_Regular_afde76b9.pdf',
   primaryEmail: 'abhishekjhax63@gmail.com',

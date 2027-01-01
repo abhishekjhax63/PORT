@@ -2,7 +2,14 @@ node_modules/
 build/
 dist/
 coverage/
+.vercel/
+.vite/
+*.local
+*.tsbuildinfo
 .DS_Store
+Thumbs.db
 *.log
+.vscode/
+.idea/
 .env*
 !.env.example
