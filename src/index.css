@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #f7f7f5;
+    color: #0b0b0c;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth hairline editorial grid background used subtly on canvas stages */
+.editorial-dot-bg {
+  background-image: radial-gradient(rgba(11, 11, 12, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes orbitSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitCounterSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(-360deg);
+  }
+}
+
+.orbit-ring {
+  animation: orbitSpin 56s linear infinite;
+}
+
+.orbit-item-upright {
+  animation: orbitCounterSpin 56s linear infinite;
+}
+
+.orbit-paused .orbit-ring,
+.orbit-paused .orbit-item-upright {
+  animation-play-state: paused;
+}
+
+@keyframes arcDash {
+  0% {
+    stroke-dashoffset: 36;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-arc-dash {
+  animation: arcDash 1.8s linear infinite;
+}
+
+@keyframes autoScrollPan {
+  0% {
+    transform: translate3d(0, -12.8%, 0) scale(1.03);
+  }
+  50% {
+    transform: translate3d(0, -15.4%, 0) scale(1.055);
+  }
+  100% {
+    transform: translate3d(0, -12.8%, 0) scale(1.03);
+  }
+}
+
+@keyframes verticalScrollScreen {
+  0% {
+    transform: translate3d(0, -12.8%, 0) scale(1.03);
+  }
+  50% {
+    transform: translate3d(0, -15.1%, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(0, -12.8%, 0) scale(1.03);
+  }
+}
+
+@keyframes smoothFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+.animate-smooth-float {
+  animation: smoothFloat 5s ease-in-out infinite;
+}
+
+/* Custom sleek scrollbar for modal & project lists */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(11, 11, 12, 0.16);
+  border-radius: 999px;
+}
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(11, 11, 12, 0.32);
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translate3d(-120%, 0, 0) skewX(-18deg);
+  }
+  100% {
+    transform: translate3d(260%, 0, 0) skewX(-18deg);
+  }
+}
+
+.shimmer-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 42%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.22),
+    transparent
+  );
+  transform: translate3d(-120%, 0, 0) skewX(-18deg);
+  pointer-events: none;
+}
+
+.shimmer-btn:hover::after {
+  animation: shimmerSweep 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-ring,
+  .orbit-item-upright,
+  .animate-marquee,
+  .animate-arc-dash,
+  .animate-smooth-float,
+  .shimmer-btn:hover::after {
+    animation: none !important;
+  }
+}
